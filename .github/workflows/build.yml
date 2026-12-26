@@ -87,7 +87,7 @@ jobs:
       - name: Generate debug keystore
         run: |
           mkdir -p src
-          keytool -genkeypair -v \
+          keytool -genkeypair \
             -keystore src/debug.keystore \
             -storepass android \
             -keypass android \
