@@ -84,6 +84,19 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: bash .github/scripts/web-wrap.sh
 
+      - name: Generate debug keystore
+        run: |
+          mkdir -p src
+          keytool -genkeypair -v \
+            -keystore src/debug.keystore \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
+      
       - name: Build APK
         if: steps.app.outputs.kind != 'none'
         env:
